@@ -1,0 +1,1 @@
+{"version":3,"file":"tokin-genereter.d.ts","sourceRoot":"","sources":["../../utils/tokin-genereter.ts"],"names":[],"mappings":"AAEA,UAAU,YAAY;IAClB,EAAE,EAAE,MAAM,CAAC;IACX,IAAI,EAAE,MAAM,CAAC;CAChB;AAED,cAAM,cAAc;IAEhB,cAAc,CAAC,OAAO,EAAE,YAAY;;;;IAiBpC,mBAAmB,CAAC,KAAK,EAAE,MAAM;IASjC,oBAAoB,CAAC,KAAK,EAAE,MAAM;CAOrC;;AAED,wBAAoC"}
