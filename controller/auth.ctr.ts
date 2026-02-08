@@ -145,10 +145,3 @@ export const refresh = async (req: Request, res: Response, next: NextFunction) =
     }
 };
 
-
-export default {
-    register,
-    verify, 
-    login,
-    refresh
-}

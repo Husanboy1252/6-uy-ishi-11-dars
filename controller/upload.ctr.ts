@@ -16,8 +16,8 @@ export const upload_img = async (req: Request, res: Response, next: NextFunction
             success: true,
             filePath: filePath
         });
-    } catch (e) {
-        next(e);
+    } catch (error) {
+        next(error);
     }
 };
 
@@ -40,8 +40,8 @@ export const upload_multi = async (req: Request, res: Response, next: NextFuncti
             success: true,
             filePaths: filePaths
         });
-    } catch (e) {
-        next(e);
+    } catch (error) {
+        next(error);
     }
 };
 

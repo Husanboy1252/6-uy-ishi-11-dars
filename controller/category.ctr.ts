@@ -68,9 +68,3 @@ export const deleteCategory = async (req: Request, res: Response, next: NextFunc
 };
 
 
-export default {
-    createCategory,
-    getAllCategory,
-    updateCategory,
-    deleteCategory
-}
