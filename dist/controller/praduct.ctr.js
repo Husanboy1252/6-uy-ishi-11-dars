@@ -7,39 +7,43 @@ export const addProduct = async (req, res, next) => {
     try {
         const files = req.files;
         const { title, price, description, count, categoryId } = req.body;
-        const mainImage = files['image'] && files['image'][0]
-            ? `/uploads/${files['image'][0].filename}`
+        const mainImage = files["image"] && files["image"][0]
+            ? `/uploads/${files["image"][0].filename}`
             : null;
         const product = await Product.create({
-            title, price, description, count, categoryId,
-            image_url: mainImage
+            title,
+            price,
+            description,
+            count,
+            categoryId,
+            image_url: mainImage,
         });
-        if (files['gallery'] && files['gallery'].length > 0) {
-            const galleryData = files['gallery'].map(file => ({
+        if (files["gallery"] && files["gallery"].length > 0) {
+            const galleryData = files["gallery"].map((file) => ({
                 image_url: `/uploads/${file.filename}`,
-                productId: product.id
+                productId: product.id,
             }));
             await ProductImage.bulkCreate(galleryData);
         }
         res.status(201).json({ success: true, data: product });
     }
-    catch (e) {
-        next(e);
+    catch (error) {
+        next(error);
     }
 };
 export const getAllProducts = async (req, res, next) => {
     try {
         const products = await Product.findAll({
             include: [
-                { model: Category, as: 'category' },
-                { model: ProductImage, as: 'gallery' }
+                { model: Category, as: "category" },
+                { model: ProductImage, as: "gallery" },
             ],
-            order: [['createdAt', 'DESC']]
+            order: [["createdAt", "DESC"]],
         });
         res.json({ success: true, count: products.length, data: products });
     }
-    catch (e) {
-        next(e);
+    catch (error) {
+        next(error);
     }
 };
 export const getOneProduct = async (req, res, next) => {
@@ -53,24 +57,24 @@ export const getOneProduct = async (req, res, next) => {
             include: [
                 {
                     model: Category,
-                    as: 'category'
+                    as: "category",
                 },
                 {
                     model: ProductImage,
-                    as: 'gallery'
-                }
-            ]
+                    as: "gallery",
+                },
+            ],
         });
         if (!product) {
             throw CustomErrorHandler.NotFound("Mahsulot topilmadi");
         }
         res.status(200).json({
             success: true,
-            data: product
+            data: product,
         });
     }
-    catch (e) {
-        next(e);
+    catch (error) {
+        next(error);
     }
 };
 export const updateProduct = async (req, res, next) => {
@@ -95,20 +99,20 @@ export const updateProduct = async (req, res, next) => {
             price,
             description,
             count,
-            categoryId: category.id
+            categoryId: category.id,
         };
         await product.update(updateData);
-        if (files && files['gallery']) {
+        if (files && files["gallery"]) {
             await ProductImage.destroy({ where: { productId: product.id } });
-            const galleryData = files['gallery'].map(file => ({
+            const galleryData = files["gallery"].map((file) => ({
                 image_url: `/uploads/${file.filename}`,
-                productId: product.id
+                productId: product.id,
             }));
             await ProductImage.bulkCreate(galleryData);
         }
         res.status(200).json({
             success: true,
-            message: "Mahsulot muvaffaqiyatli yangilandi"
+            message: "Mahsulot muvaffaqiyatli yangilandi",
         });
     }
     catch (error) {
@@ -124,8 +128,8 @@ export const deleteProduct = async (req, res, next) => {
         await product.destroy();
         res.json({ success: true, message: "Mahsulot o'chirildi" });
     }
-    catch (e) {
-        next(e);
+    catch (error) {
+        next(error);
     }
 };
 //# sourceMappingURL=praduct.ctr.js.map

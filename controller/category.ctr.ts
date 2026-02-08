@@ -9,36 +9,38 @@ export const createCategory = async (req: CustomRequest, res: Response, next: Ne
         const { title } = req.body;
         if (!title) throw CustomErrorHandler.BadRequest("Kategoriya nomi majburiy");
 
-        const image_url = req.file ? `/uploads/${req.file.filename}` : null;
+        const img_url = req.file ? `/uploads/${req.file.filename}` : null;
 
-        const category = await Category.create({ title, image_url });
+        const category = await Category.create({
+             title, 
+             img_url });
         res.status(201).json({ success: true, data: category });
-    } catch (e) { next(e); }
+    } catch (error) { next(error); }
 };
 
 export const getAllCategory = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const categories = await Category.findAll({ order: [['name', 'ASC']] });
+        const categories = await Category.findAll({ order: [['title', 'ASC']] });
         res.json({ success: true, count: categories.length, data: categories });
-    } catch (e) { next(e); }
+    } catch (error) { next(error); }
 };
 
 export const updateCategory = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const { id } = req.params;
-        const { name } = req.body;
+        const { title } = req.body;
         const category = await Category.findByPk(Number(id));
 
         if (!category) throw CustomErrorHandler.NotFound("Kategoriya topilmadi");
 
-        const updateData: any = { name };
+        const updateData: any = { title };
         if (req.file) {
             updateData.image_url = `/uploads/${req.file.filename}`;
         }
 
         await category.update(updateData);
         res.json({ success: true, message: "Yangilandi", data: category });
-    } catch (e) { next(e); }
+    } catch (error) { next(error); }
 };
 
 
@@ -60,8 +62,8 @@ export const deleteCategory = async (req: Request, res: Response, next: NextFunc
             success: true, 
             message: "Kategoriya muvaffaqiyatli o'chirildi" 
         });
-    } catch (e) { 
-        next(e); 
+    } catch (error) { 
+        next(error); 
     }
 };
 

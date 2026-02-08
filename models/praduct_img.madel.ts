@@ -14,6 +14,3 @@ ProductImage.init({
     productId: { type: DataTypes.INTEGER, allowNull: false }
 }, { sequelize, tableName: "product_images" });
 
-// Bog'liqlik
-Product.hasMany(ProductImage, { as: 'gallery', foreignKey: 'productId' });
-ProductImage.belongsTo(Product, { foreignKey: 'productId' });

@@ -11,13 +11,13 @@ class TokenGenerator {
         const accessToken = jwt.sign(
             payload, 
             process.env.JWT_ACCESS_SECRET as string, 
-            { expiresIn: '15m' } // Qisqa vaqtli (xavfsiz)
+            { expiresIn: '15m' } 
         );
 
         const refreshToken = jwt.sign(
             payload, 
             process.env.JWT_REFRESH_SECRET as string, 
-            { expiresIn: '30d' } // Uzoq vaqtli
+            { expiresIn: '30d' } 
         );
 
         return { accessToken, refreshToken };

@@ -1,0 +1,28 @@
+import { DataTypes, Model } from "sequelize";
+import sequelize from "../config/config.js";
+import { Auth } from "./auth-madel.js";
+class Order extends Model {
+}
+Order.init({
+    id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },
+    userId: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+        references: { model: Auth, key: "id" },
+    },
+    items: {
+        type: DataTypes.JSONB,
+        allowNull: false,
+    },
+    totalPrice: { type: DataTypes.DECIMAL(10, 2), allowNull: false },
+    address: { type: DataTypes.STRING, allowNull: false },
+    workplace: { type: DataTypes.STRING, allowNull: true },
+    email: { type: DataTypes.STRING, allowNull: false },
+    paymentMethod: {
+        type: DataTypes.ENUM('CASH', 'CARD'),
+        allowNull: false
+    },
+    status: { type: DataTypes.STRING, defaultValue: "PENDING" },
+}, { sequelize, tableName: "orders", timestamps: true });
+export default Order;
+//# sourceMappingURL=order_madel.js.map

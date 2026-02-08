@@ -5,8 +5,8 @@ import { upload } from "../utils/multer.js";
 import { isAdmin } from "../middleware/admin.middlewear.js";
 const CategoryRouter = Router();
 CategoryRouter.get("/get_all_category", getAllCategory);
-CategoryRouter.post("/add", authMiddleware, isAdmin, upload.single("image"), createCategory);
-CategoryRouter.put("/update/:id", authMiddleware, isAdmin, upload.single("image"), updateCategory);
+CategoryRouter.post("/add", authMiddleware, isAdmin, upload.single("img"), createCategory);
+CategoryRouter.put("/update/:id", authMiddleware, isAdmin, upload.single("img"), updateCategory);
 CategoryRouter.delete("/delete/:id", authMiddleware, isAdmin, deleteCategory);
 export default CategoryRouter;
 //# sourceMappingURL=category.routes.js.map

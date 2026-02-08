@@ -11,8 +11,8 @@ const CategoryRouter = Router();
 CategoryRouter.get("/get_all_category",getAllCategory);
 
 // Faqat Adminlar uchun himoyalangan yo'llar
-CategoryRouter.post("/add", authMiddleware, isAdmin, upload.single("image"), createCategory);
-CategoryRouter.put("/update/:id", authMiddleware, isAdmin, upload.single("image"), updateCategory);
+CategoryRouter.post("/add", authMiddleware, isAdmin, upload.single("img"), createCategory);
+CategoryRouter.put("/update/:id", authMiddleware, isAdmin, upload.single("img"), updateCategory);
 CategoryRouter.delete("/delete/:id", authMiddleware, isAdmin, deleteCategory);
 
 export default CategoryRouter;

@@ -8,6 +8,4 @@ ProductImage.init({
     image_url: { type: DataTypes.STRING, allowNull: false },
     productId: { type: DataTypes.INTEGER, allowNull: false }
 }, { sequelize, tableName: "product_images" });
-Product.hasMany(ProductImage, { as: 'gallery', foreignKey: 'productId' });
-ProductImage.belongsTo(Product, { foreignKey: 'productId' });
 //# sourceMappingURL=praduct_img.madel.js.map

@@ -13,13 +13,6 @@ export const authMiddleware = (req: CustomRequest, res: Response, next: NextFunc
     
     // const authHeader = req.headers.authorization;
     const accessToken = req.cookies.accssesTokin;
-    // const accessToken = authHeader && authHeader.split(' ')[1];
-
-    // if (!accessToken) {
-    //   throw CustomErrorHandler.UnAuthorized(
-    //     "Kirish taqiqlangan (Token topilmadi)",
-    //   );
-    // }
 
     const userData = jwt.verify(
       accessToken,
